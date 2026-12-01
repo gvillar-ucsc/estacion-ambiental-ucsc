@@ -1,13 +1,13 @@
-<div id="connection-alert-card" class="w-full h-full max-w-7xl bg-white border border-slate-200 rounded-2xl p-4 md:p-6 shadow-[0_8px_30px_rgba(15,23,42,0.06)] flex flex-col justify-between relative overflow-hidden box-border text-left">
+<div id="connection-alert-card" class="telemetry-card w-full max-w-7xl bg-white border border-slate-200 rounded-2xl p-4 md:p-6 shadow-[0_8px_30px_rgba(15,23,42,0.06)] flex flex-col justify-between relative overflow-hidden box-border text-left">
     
     <!-- FONDO SUTIL INSTITUCIONAL -->
     <div id="ambient-glow-alert" class="absolute -top-32 -right-32 w-96 h-96 bg-slate-200/40 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none"></div>
 
     <!-- 1. ZONA SUPERIOR -->
-    <div class="flex justify-between items-center z-10 border-b border-slate-100 pb-3 shrink-0">
-        <div class="flex items-center gap-3.5">
-            <span class="w-3.5 h-3.5 rounded-full inline-block bg-amber-500"></span>
+    <div class="telemetry-card-header flex justify-between items-center z-10 border-b border-slate-100 pb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+            <span class="w-3.5 h-3.5 shrink-0 rounded-full inline-block bg-amber-500"></span>
             <h2 class="text-slate-800 text-xl md:text-3xl font-bold tracking-tight"
                 x-text="esp32Online ? 'Calibración de Instrumentos' : 'Sincronización de Estación Ambiental'">
             </h2>
@@ -22,7 +22,7 @@
     </div>
 
     <!-- 2. ZONA CENTRAL -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto z-10 py-3">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 items-center z-10 py-2">
         
         <!-- COLUMNA IZQUIERDA -->
         <div class="md:col-span-7 flex flex-col justify-center text-left space-y-4">
@@ -54,7 +54,7 @@
         </div>
 
         <!-- COLUMNA DERECHA -->
-        <div class="md:col-span-5 h-full min-h-[240px] bg-gradient-to-br from-slate-50 to-slate-100/70 border border-slate-200/80 rounded-2xl p-6 flex flex-col items-center justify-center relative overflow-hidden">
+        <div class="md:col-span-5 min-h-[11rem] sm:min-h-[15rem] bg-gradient-to-br from-slate-50 to-slate-100/70 border border-slate-200/80 rounded-2xl p-3 sm:p-6 flex flex-col items-center justify-center relative overflow-hidden">
             
             <div class="absolute w-60 h-60 border border-slate-300/60 rounded-full pointer-events-none"></div>
             <div class="absolute w-44 h-44 border border-dashed border-slate-300 rounded-full animate-[spin_28s_linear_infinite] pointer-events-none"></div>
@@ -79,7 +79,7 @@
     </div>
 
     <!-- 3. ZONA INFERIOR -->
-    <div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3 z-10 shrink-0 gap-3">
+    <div class="telemetry-card-footer flex items-center justify-between bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3 z-10 shrink-0 gap-3">
         <span class="text-slate-600 text-sm md:text-base font-medium"
               x-text="esp32Online 
                 ? 'Estación de Monitoreo Ambiental · Instituto Tecnológico UCSC' 

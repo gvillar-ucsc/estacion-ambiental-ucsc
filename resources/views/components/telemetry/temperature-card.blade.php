@@ -76,7 +76,7 @@
      :class="isDangerous 
         ? 'border-[#D31021] card-danger-pulse' 
         : 'border-[#D31021]/80 shadow-[0_10px_35px_rgba(211,16,33,0.1)]'"
-     class="w-full h-full max-w-7xl bg-[#FFFFFF] border-2 rounded-2xl p-4 md:p-6 flex flex-col justify-between relative overflow-hidden box-border transition-all duration-500">
+     class="telemetry-card w-full max-w-7xl bg-[#FFFFFF] border-2 rounded-2xl p-4 md:p-6 flex flex-col justify-between relative overflow-hidden box-border transition-all duration-500">
     
     <!-- FONDO DINÁMICO AMBIENTAL -->
     <div :class="isDangerous ? 'bg-[#D31021]/15 animate-pulse' : 'bg-[#D31021]/5'"
@@ -84,9 +84,9 @@
     <div class="absolute inset-0 bg-[radial-gradient(#D31021_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none"></div>
 
     <!-- 1. ZONA SUPERIOR -->
-    <div class="flex justify-between items-center z-10 border-b border-gray-200 pb-3 shrink-0">
-        <div class="flex items-center gap-3.5">
-            <span class="w-4 h-4 rounded-full inline-block transition-colors"
+    <div class="telemetry-card-header flex justify-between items-center z-10 border-b border-gray-200 pb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+            <span class="w-4 h-4 shrink-0 rounded-full inline-block transition-colors"
                   :class="!metrics.temperature.active 
                     ? 'bg-gray-400' 
                     : (isDangerous ? 'bg-[#D31021] animate-ping' : 'bg-[#D31021]')"></span>
@@ -103,11 +103,11 @@
     </div>
 
     <!-- 2. ZONA CENTRAL -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center my-auto z-10 py-2">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-5 items-center z-10 py-1">
         
         <!-- COLUMNA IZQUIERDA -->
-        <div class="md:col-span-7 flex flex-col justify-center text-left space-y-4">
-            <div class="text-7xl sm:text-8xl md:text-9xl font-black text-gray-900 tracking-tighter font-mono leading-none flex items-baseline">
+        <div class="md:col-span-7 telemetry-reading flex flex-col justify-center text-left space-y-3">
+            <div class="telemetry-value font-black text-gray-900 tracking-tighter font-mono leading-none flex items-baseline">
                 <span x-text="metrics.temperature.active ? Math.floor(tempVal) + '.' : '--.'"></span>
                 <span id="refresh-decimal" 
                       class="text-[#D31021] inline-block"
@@ -122,10 +122,10 @@
         </div>
 
         <!-- COLUMNA DERECHA -->
-        <div class="md:col-span-5 h-full flex items-center justify-center py-2">
+        <div class="md:col-span-5 telemetry-graphic flex items-center justify-center py-2">
             <div class="relative flex flex-col items-center justify-center">
                 <div :class="tempStatus.tubeBorder"
-                     class="relative w-11 sm:w-12 h-48 sm:h-52 bg-[#FFFFFF] border-[3px] rounded-t-full p-1.5 flex flex-col justify-end shadow-inner transition-colors duration-700 z-10">
+                     class="relative w-11 sm:w-12 telemetry-thermometer-stem bg-[#FFFFFF] border-[3px] rounded-t-full p-1.5 flex flex-col justify-end shadow-inner transition-colors duration-700 z-10">
                     <div id="temp-mercury" 
                          :class="tempStatus.tubeColor"
                          class="w-full rounded-t-full transition-all duration-1000 ease-out" 
@@ -133,14 +133,14 @@
                     </div>
                 </div>
                 <div :class="tempStatus.bulbColor"
-                     class="-mt-3 w-[70px] h-[70px] sm:w-[76px] sm:h-[76px] border-4 border-[#FFFFFF] rounded-full shadow-md flex items-center justify-center transition-colors duration-700 z-20">
+                     class="-mt-3 telemetry-thermometer-bulb border-4 border-[#FFFFFF] rounded-full shadow-md flex items-center justify-center transition-colors duration-700 z-20">
                     <div class="w-4 h-4 rounded-full bg-white/35 -translate-x-1.5 -translate-y-1.5"></div>
                 </div>
             </div>
         </div>
 
         <!-- FILA INFERIOR DE ZONA CENTRAL: Sugerencia ampliada -->
-        <div class="md:col-span-12 text-gray-800 text-sm md:text-lg font-semibold leading-snug bg-[#FFFFFF] border border-[#D31021]/25 px-5 py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center gap-3 shadow-xs">
+        <div class="telemetry-suggestion md:col-span-12 text-gray-800 text-sm md:text-lg font-semibold leading-snug bg-[#FFFFFF] border border-[#D31021]/25 px-3.5 sm:px-5 py-3 rounded-xl flex flex-col sm:flex-row sm:items-center gap-3 shadow-xs">
             <span class="text-[#FFFFFF] bg-[#D31021] px-3 py-1 rounded font-black uppercase text-xs md:text-sm tracking-wider shrink-0 w-fit">
                 Sugerencia
             </span> 
@@ -150,7 +150,7 @@
     </div>
 
     <!-- 3. ZONA INFERIOR -->
-    <div class="flex items-center justify-between bg-[#FFFFFF] border border-gray-200 rounded-xl px-4 py-3 z-10 shrink-0 gap-3">
+    <div class="telemetry-card-footer flex items-center justify-between bg-[#FFFFFF] border border-gray-200 rounded-xl px-4 py-3 z-10 shrink-0 gap-3">
         <div class="flex items-center gap-2.5">
             <span class="text-xl">💡</span>
             <span class="text-gray-700 text-sm md:text-base font-semibold">
