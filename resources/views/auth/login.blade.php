@@ -7,16 +7,18 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
+            min-height: 100vh;
+            min-height: 100svh;
             background-color: #f4f6f9;
             background-image: radial-gradient(circle at 20% 20%, rgba(211, 16, 33, 0.04) 0%, transparent 45%),
                               radial-gradient(circle at 80% 80%, rgba(15, 23, 42, 0.05) 0%, transparent 45%);
         }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 font-sans antialiased text-slate-800">
+<body class="flex items-center justify-center p-3 sm:p-6 font-sans antialiased text-slate-800">
 
     <!-- Tarjeta Principal estilo Portal UCSC -->
-    <div class="w-full max-w-[440px] bg-white rounded-xl shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-slate-100 p-8 sm:p-10">
+    <main class="w-full min-w-0 max-w-[440px] bg-white rounded-xl shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-slate-100 p-5 sm:p-10">
         
         <!-- Encabezado con Logo UCSC -->
         <div class="flex flex-col items-center justify-center mb-7">
@@ -27,7 +29,7 @@
                      onerror="this.style.display='none'">
                 <span class="text-4xl font-black tracking-tight text-[#D31021]">UCSC</span>
             </div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mt-2">
+            <p class="text-center text-xs font-semibold uppercase tracking-wide text-slate-600 mt-2">
                 Estación de Monitoreo Ambiental
             </p>
         </div>
@@ -55,21 +57,21 @@
             <!-- Campo Correo Institucional -->
             <div>
                 <input type="email" 
-                       name="email" 
+                       name="email" autocomplete="username" aria-label="Correo institucional"
                        value="{{ old('email') }}"
                        placeholder="Correo institucional (@it.ucsc.cl / @ucsc.cl)" 
                        required 
                        autofocus
-                       class="w-full px-4 py-3 rounded-lg bg-[#eef4ff] border border-slate-300 text-slate-800 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-[#D31021] focus:border-transparent transition">
+                       class="w-full px-4 py-3 rounded-lg bg-[#eef4ff] border border-slate-300 text-slate-800 placeholder-slate-500 text-base focus:outline-none focus:ring-2 focus:ring-[#D31021] focus:border-transparent transition">
             </div>
 
             <!-- Campo Contraseña + Olvidé mi contraseña -->
             <div>
                 <input type="password" 
-                       name="password" 
+                       name="password" autocomplete="current-password" aria-label="Contraseña"
                        placeholder="••••••••" 
                        required
-                       class="w-full px-4 py-3 rounded-lg bg-[#eef4ff] border border-slate-300 text-slate-800 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-[#D31021] focus:border-transparent transition">
+                       class="w-full px-4 py-3 rounded-lg bg-[#eef4ff] border border-slate-300 text-slate-800 placeholder-slate-500 text-base focus:outline-none focus:ring-2 focus:ring-[#D31021] focus:border-transparent transition">
                 
                 <div class="flex justify-end mt-2">
                     <a href="{{ route('password.request') }}" 
@@ -105,7 +107,7 @@
             <span>Ver Estación Meteorológica en Vivo</span>
         </a>
 
-    </div>
+    </main>
 
 </body>
 </html>
