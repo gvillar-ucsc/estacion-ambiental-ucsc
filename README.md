@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **Estado del Proyecto:** Refactorización Arquitectónica en Curso (`v2.0-dev`)  
+> **Última actualización documental:** Diciembre 2026
+> La versión funcional inicial (`v1.0`) opera actualmente en monitoreo continuo. El repositorio se encuentra en proceso activo de migración desde una estructura monolítica hacia **Arquitectura en Capas (Dominio, Aplicación, Infraestructura e Interfaz)** y desacoplamiento de assets con Vite.
+
 # Estación Ambiental UCSC — Sistema de Monitoreo y Alertas
 
 Plataforma web desarrollada en **Laravel** para la recepción, almacenamiento, visualización y monitoreo de telemetría ambiental (temperatura y humedad) enviada desde un microcontrolador **ESP32** con sensor DHT11. Incluye un sistema automático de detección de fallas y alertas por correo electrónico.
@@ -97,3 +102,4 @@ El microcontrolador envía los datos mediante una petición `POST` a `/metrics/i
   "humidity": 58.0
 }
 ```
+
