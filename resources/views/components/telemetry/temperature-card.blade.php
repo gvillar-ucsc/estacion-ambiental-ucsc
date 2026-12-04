@@ -163,12 +163,3 @@
     </div>
 
 </div>
-
-<script>
-    if (typeof anime !== 'undefined') {
-        anime({ targets: '#temp-card', opacity: [0, 1], scale: [0.98, 1], duration: 400, easing: 'easeOutQuad' });
-        setInterval(() => {
-            anime({ targets: '#refresh-decimal', opacity: [1, 0.25, 1], duration: 250, easing: 'steps(1)' });
-        }, 1000);
-    }
-</script>

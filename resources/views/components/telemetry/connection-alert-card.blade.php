@@ -91,10 +91,3 @@
     </div>
 
 </div>
-
-<script>
-    if (typeof anime !== 'undefined') {
-        anime({ targets: '#connection-alert-card', opacity: [0, 1], translateY: [6, 0], duration: 500, easing: 'easeOutQuad' });
-        anime({ targets: '#alert-core', scale: [1, 1.03, 1], duration: 3600, easing: 'easeInOutSine', loop: true });
-    }
-</script>

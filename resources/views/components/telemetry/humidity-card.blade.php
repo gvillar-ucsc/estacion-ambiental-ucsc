@@ -142,38 +142,3 @@
 
 </div>
 
-<style>
-    @keyframes dangerAlertPulse {
-        0% {
-            transform: scale(1);
-            box-shadow: 
-                0 0 0 0 rgba(211, 16, 33, 0.55),
-                inset 0 0 18px rgba(211, 16, 33, 0.12);
-        }
-        45% {
-            transform: scale(1.008);
-            box-shadow: 
-                0 0 0 16px rgba(211, 16, 33, 0),
-                inset 0 0 32px rgba(211, 16, 33, 0.25);
-        }
-        100% {
-            transform: scale(1);
-            box-shadow: 
-                0 0 0 0 rgba(211, 16, 33, 0),
-                inset 0 0 18px rgba(211, 16, 33, 0.12);
-        }
-    }
-
-    .card-danger-pulse {
-        animation: dangerAlertPulse 1.6s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
-    }
-</style>
-
-<script>
-    if (typeof anime !== 'undefined') {
-        anime({ targets: '#humidity-card', opacity: [0, 1], scale: [0.98, 1], duration: 400, easing: 'easeOutQuad' });
-        setInterval(() => {
-            anime({ targets: '#refresh-decimal-hum', opacity: [1, 0.25, 1], duration: 250, easing: 'steps(1)' });
-        }, 1500);
-    }
-</script>
